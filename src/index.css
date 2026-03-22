@@ -2,94 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* =====================================================
+   DESIGN SYSTEM — ConstruApp
+   Construction management app, mobile-first
+   All colors in HSL
+   ===================================================== */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Core palette */
+    --background: 220 16% 96%;
+    --foreground: 215 28% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 215 28% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 215 28% 12%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary: deep slate-navy (professional, serious) */
+    --primary: 215 45% 18%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary: warm mid-gray */
+    --secondary: 214 20% 92%;
+    --secondary-foreground: 215 28% 20%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 214 18% 90%;
+    --muted-foreground: 215 12% 48%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Accent: construction amber */
+    --accent: 36 96% 54%;
+    --accent-foreground: 215 45% 10%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 4 86% 58%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 36 96% 54%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
+
+    /* Domain-specific tokens */
+    --income: 142 72% 40%;
+    --income-light: 142 55% 95%;
+    --income-foreground: 0 0% 100%;
+
+    --expense: 4 86% 58%;
+    --expense-light: 4 86% 95%;
+    --expense-foreground: 0 0% 100%;
+
+    --status-active: 142 72% 40%;
+    --status-done: 215 12% 55%;
+    --status-progress: 36 96% 54%;
+    --status-pending: 215 20% 70%;
+
+    /* Bottom nav height */
+    --bottom-nav-height: 72px;
+
+    /* Surface layers */
+    --surface-1: 0 0% 100%;
+    --surface-2: 220 16% 96%;
+    --surface-3: 220 16% 93%;
+
+    /* Shadows */
+    --shadow-card: 0 2px 12px hsl(215 28% 12% / 0.08), 0 1px 3px hsl(215 28% 12% / 0.06);
+    --shadow-nav: 0 -2px 16px hsl(215 28% 12% / 0.10);
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
@@ -97,9 +84,183 @@ All colors MUST be HSL.
 @layer base {
   * {
     @apply border-border;
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
   }
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+
+  /* Mobile viewport */
+  #root {
+    min-height: 100dvh;
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+    background: hsl(var(--background));
+    box-shadow: 0 0 40px hsl(215 28% 12% / 0.15);
   }
 }
+
+@layer components {
+  /* Income / expense badges */
+  .badge-income {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: hsl(var(--income-light));
+    color: hsl(var(--income));
+  }
+
+  .badge-expense {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+    background: hsl(var(--expense-light));
+    color: hsl(var(--expense));
+  }
+
+  /* App card */
+  .app-card {
+    @apply bg-card rounded-xl p-4 active:scale-[0.99] transition-transform;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Page container with bottom nav offset */
+  .page-container {
+    padding-bottom: calc(var(--bottom-nav-height) + 1rem);
+  }
+
+  /* Large action button for field use */
+  .btn-primary {
+    @apply flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl font-semibold text-base transition-all active:scale-[0.97];
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 4px 14px hsl(var(--primary) / 0.3);
+  }
+
+  .btn-accent {
+    @apply flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl font-semibold text-base transition-all active:scale-[0.97];
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+    box-shadow: 0 4px 14px hsl(var(--accent) / 0.3);
+  }
+
+  .btn-ghost {
+    @apply flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-medium text-sm transition-all active:scale-[0.97];
+    background: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+  }
+
+  /* Status pill */
+  .status-active {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full;
+    background: hsl(var(--income-light));
+    color: hsl(var(--income));
+  }
+
+  .status-done {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full bg-muted text-muted-foreground;
+  }
+
+  .status-progress {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full;
+    background: hsl(36 96% 92%);
+    color: hsl(28 85% 38%);
+  }
+
+  .status-pending {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full bg-secondary text-muted-foreground;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply h-2 rounded-full overflow-hidden bg-muted;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500;
+    background: linear-gradient(90deg, hsl(var(--income)) 0%, hsl(var(--accent)) 100%);
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply bg-card rounded-xl p-3 flex flex-col gap-1;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Form input field */
+  .field-input {
+    @apply w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground text-base placeholder:text-muted-foreground focus:outline-none focus:ring-2 transition-all;
+    focus-ring-color: hsl(var(--ring));
+  }
+
+  /* Bottom sheet / modal overlay */
+  .modal-overlay {
+    @apply fixed inset-0 bg-foreground/40 backdrop-blur-sm z-50 flex items-end justify-center;
+    animation: fadeIn 0.15s ease;
+  }
+
+  .modal-sheet {
+    @apply bg-card rounded-t-2xl w-full max-w-[430px] p-6 pb-8;
+    box-shadow: 0 -8px 40px hsl(215 28% 12% / 0.18);
+    animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+
+  /* Kanban column */
+  .kanban-col {
+    @apply rounded-xl p-3 flex flex-col gap-2 min-h-[120px];
+    background: hsl(var(--surface-3));
+  }
+}
+
+@layer utilities {
+  .text-income { color: hsl(var(--income)); }
+  .text-expense { color: hsl(var(--expense)); }
+  .bg-income { background: hsl(var(--income)); }
+  .bg-expense { background: hsl(var(--expense)); }
+  .bg-income-light { background: hsl(var(--income-light)); }
+  .bg-expense-light { background: hsl(var(--expense-light)); }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px) blur(4px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) blur(0); filter: blur(0); }
+}
+
+.animate-in {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-in {
+  animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Stagger children */
+.stagger > * { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
+.stagger > *:nth-child(n+7) { animation-delay: 350ms; }
