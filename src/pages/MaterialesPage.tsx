@@ -4,7 +4,6 @@ import { useApp } from '@/context/AppContext';
 import { formatMoney, formatDate } from '@/lib/format';
 import type { Material } from '@/types';
 import NewMaterialModal from '@/components/modals/NewMaterialModal';
-import UsoMaterialModal from '@/components/modals/UsoMaterialModal';
 import NewUsoModal from '@/components/modals/NewUsoModal';
 
 export default function MaterialesPage() {

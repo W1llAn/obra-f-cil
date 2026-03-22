@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus, ChevronRight, HardHat, CheckCircle2, PauseCircle, Bell } from 'lucide-react';
+import { Plus, ChevronRight, HardHat, Bell, Building2 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { formatMoney } from '@/lib/format';
 import type { Obra } from '@/types';
