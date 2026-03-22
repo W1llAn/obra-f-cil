@@ -1,5 +1,3 @@
-import { formatCurrency } from '@/lib/utils';
-
 export function formatMoney(amount: number): string {
   return new Intl.NumberFormat('es-MX', {
     style: 'currency',
