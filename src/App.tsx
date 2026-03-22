@@ -3,8 +3,15 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
+import { AppProvider } from "@/context/AppContext";
+import BottomNav from "@/components/BottomNav";
+import ObrasPage from "./pages/ObrasPage";
+import ObraDetailPage from "./pages/ObraDetailPage";
+import FinanzasPage from "./pages/FinanzasPage";
+import TareasPage from "./pages/TareasPage";
+import MaterialesPage from "./pages/MaterialesPage";
+import ReportesPage from "./pages/ReportesPage";
+import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
@@ -13,13 +20,19 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+      <AppProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<><ObrasPage /><BottomNav /></>} />
+            <Route path="/obras/:id" element={<ObraDetailPage />} />
+            <Route path="/finanzas" element={<><FinanzasPage /><BottomNav /></>} />
+            <Route path="/tareas" element={<><TareasPage /><BottomNav /></>} />
+            <Route path="/materiales" element={<><MaterialesPage /><BottomNav /></>} />
+            <Route path="/reportes" element={<><ReportesPage /><BottomNav /></>} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </AppProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );
