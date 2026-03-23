@@ -1,3 +1,15 @@
+/**
+ * ObraDetailPage.tsx
+ * Página de detalles de una obra individual.
+ * Muestra información completa de una obra:
+ * - Título, cliente, presupuesto, estado y progreso
+ * - Resumen financiero (ingresos, egresos, balance)
+ * - Listado de tareas asignadas a la obra
+ * - Listado de trabajadores y sus montos pagados
+ * - Historial de movimientos financieros
+ * Permite editar el porcentaje de avance y crear nuevos registros.
+ */
+
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
@@ -8,6 +20,7 @@ import { useApp } from '@/context/AppContext';
 import { formatMoney, formatDate } from '@/lib/format';
 import type { Tarea } from '@/types';
 
+// Componente para mostrar una fila de tarea con estado y detalles
 function TareaRow({ tarea, trabajadores }: { tarea: Tarea; trabajadores: ReturnType<typeof useApp>['trabajadores'] }) {
   const trabajador = trabajadores.find(t => t.id === tarea.trabajadorId);
   const estadoClass = tarea.estado === 'terminada' ? 'status-done' : tarea.estado === 'en_progreso' ? 'status-progress' : 'status-pending';
@@ -25,6 +38,7 @@ function TareaRow({ tarea, trabajadores }: { tarea: Tarea; trabajadores: ReturnT
   );
 }
 
+// Componente principal que muestra los detalles de una obra seleccionada
 export default function ObraDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();

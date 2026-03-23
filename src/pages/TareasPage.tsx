@@ -1,3 +1,15 @@
+/**
+ * TareasPage.tsx
+ * Página de gestión de tareas.
+ * Gestiona las actividades y etapas de todas las obras:
+ * - Vista alternativa: lista o kanban (por implementar)
+ * - Filtros por obra y estado de tarea (pendiente, en progreso, terminada)
+ * - Tarjetas de tareas con informacián del trabajador asignado
+ * - Cambio rápido de estado al hacer clic en el icono de estado
+ * - Edición de tareas con modal
+ * - Opción para crear nuevas tareas
+ */
+
 import { useState } from 'react';
 import { Plus, CheckCircle2, Circle, Clock, GripVertical } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
@@ -6,14 +18,17 @@ import type { Tarea, TareaEstado } from '@/types';
 import NewTareaModal from '@/components/modals/NewTareaModal';
 import EditTareaModal from '@/components/modals/EditTareaModal';
 
+// Tipo para alternar entre vistas (lista o kanban)
 type ViewMode = 'lista' | 'kanban';
 
+// Configuración de estilos para cada estado de tarea
 const estadoConfig = {
   pendiente: { label: 'Pendiente', color: 'text-muted-foreground', bg: 'bg-muted' },
   en_progreso: { label: 'En progreso', color: 'text-amber-700', bg: 'bg-amber-50' },
   terminada: { label: 'Terminada', color: 'text-income', bg: 'bg-income-light' },
 };
 
+// Componente individual para mostrar una tarea con opciones de edición
 function TareaCard({
   tarea,
   trabajadores,
