@@ -1,3 +1,10 @@
+/**
+ * App.tsx
+ * Componente raíz de la aplicación.
+ * Configura los providers principales: React Query, Router, Toast, Tooltip y AppContext.
+ * Define todas las rutas de la aplicación y su estructura principal.
+ */
+
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -13,8 +20,10 @@ import MaterialesPage from "./pages/MaterialesPage";
 import ReportesPage from "./pages/ReportesPage";
 import NotFound from "./pages/NotFound";
 
+// Instancia del cliente de React Query para manejar caché y sincronización de datos
 const queryClient = new QueryClient();
 
+// Componente principal que envuelve toda la aplicación con sus providers
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
