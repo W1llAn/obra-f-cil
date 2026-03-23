@@ -1,10 +1,21 @@
+/**
+ * use-toast.ts
+ * Hook personalizado para gestionar notificaciones toast.
+ * Implementa un sistema de cola de toasts con límite máximo.
+ * Proporciona funciones para: agregar, actualizar, descartar y remover toasts.
+ * Los toasts se eliminan automáticamente después de un tiempo determinado.
+ */
+
 import * as React from "react";
 
 import type { ToastActionElement, ToastProps } from "@/components/ui/toast";
 
+// Límite máximo de toasts que pueden existir simultáneamente
 const TOAST_LIMIT = 1;
+// Tiempo en milisegundos antes de remover un toast (después de descartarlo)
 const TOAST_REMOVE_DELAY = 1000000;
 
+// Tipo que representa un toast individual en la cola
 type ToasterToast = ToastProps & {
   id: string;
   title?: React.ReactNode;
@@ -12,6 +23,7 @@ type ToasterToast = ToastProps & {
   action?: ToastActionElement;
 };
 
+// Tipos de acciones posibles sobre los toasts
 const actionTypes = {
   ADD_TOAST: "ADD_TOAST",
   UPDATE_TOAST: "UPDATE_TOAST",
@@ -19,6 +31,7 @@ const actionTypes = {
   REMOVE_TOAST: "REMOVE_TOAST",
 } as const;
 
+// Generador de IDs únicos para cada toast
 let count = 0;
 
 function genId() {
