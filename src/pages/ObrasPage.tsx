@@ -1,3 +1,13 @@
+/**
+ * ObrasPage.tsx
+ * Página principal que lista todas las obras (proyectos de construcción).
+ * Muestra:
+ * - Resumen de ingresos, egresos y balance total
+ * - Listado de obras con filtros por estado (todas, activa, finalizada)
+ * - Opción para crear nuevas obras
+ * - Panel de notificaciones con contador de no leídas
+ */
+
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Plus, ChevronRight, HardHat, Bell, Building2 } from 'lucide-react';
@@ -7,12 +17,14 @@ import type { Obra } from '@/types';
 import NewObraModal from '@/components/modals/NewObraModal';
 import NotificacionesPanel from '@/components/NotificacionesPanel';
 
+// Componente para mostrar Estado de las obras con estilos específicos
 function StatusBadge({ estado }: { estado: Obra['estado'] }) {
   if (estado === 'activa') return <span className="status-active">Activa</span>;
   if (estado === 'finalizada') return <span className="status-done">Finalizada</span>;
   return <span className="status-progress">Pausada</span>;
 }
 
+// Componente principal que muestra el listado de obras
 export default function ObrasPage() {
   const navigate = useNavigate();
   const { obras, getTotalIngresos, getTotalEgresos, getNotificacionesNoLeidas } = useApp();

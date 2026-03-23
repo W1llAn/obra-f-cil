@@ -1,3 +1,14 @@
+/**
+ * FinanzasPage.tsx
+ * Página de gestión financiera.
+ * Muestra y gestiona todos los movimientos financieros (ingresos y egresos):
+ * - Resumen de ingresos, egresos y balance total
+ * - Filtros por obra y tipo de movimiento (ingreso/egreso)
+ * - Tabla detallada de movimientos con categoría y fecha
+ * - Opción para crear nuevos movimientos
+ * - Opción para eliminar movimientos existentes
+ */
+
 import { useState } from 'react';
 import { TrendingUp, TrendingDown, Plus, Filter, Trash2 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
@@ -5,6 +16,7 @@ import { formatMoney, formatDate } from '@/lib/format';
 import type { Movimiento } from '@/types';
 import NewMovimientoModal from '@/components/modals/NewMovimientoModal';
 
+// Mapeo de etiquetas para categorías de movimientos
 const categoriaLabels: Record<Movimiento['categoria'], string> = {
   material: 'Material',
   trabajador: 'Trabajador',
@@ -14,6 +26,7 @@ const categoriaLabels: Record<Movimiento['categoria'], string> = {
   pago_cliente: 'Pago cliente',
 };
 
+// Componente principal de la página de finanzas
 export default function FinanzasPage() {
   const { movimientos, obras, getTotalIngresos, getTotalEgresos, deleteMovimiento } = useApp();
   const [showNew, setShowNew] = useState(false);

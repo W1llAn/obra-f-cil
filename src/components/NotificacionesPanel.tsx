@@ -1,3 +1,11 @@
+/**
+ * NotificacionesPanel.tsx
+ * Panel modal que muestra todas las notificaciones de la aplicación.
+ * Tipos de notificaciones: pagos pendientes, tareas atrasadas, inventario bajo, info.
+ * Permite marcar notificaciones como leídas directamente desde el panel.
+ * Las notificaciones no leídas aparecen primero, ordenadas por fecha.
+ */
+
 import { Bell, CheckCheck, AlertTriangle, DollarSign, Info, Box, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { formatDate } from '@/lib/format';
@@ -5,6 +13,7 @@ import type { Notificacion } from '@/types';
 
 interface Props { onClose: () => void; }
 
+// Mapeo de tipos de notificación a sus iconos correspondientes
 const iconMap = {
   pago_pendiente: DollarSign,
   tarea_atrasada: AlertTriangle,
@@ -12,6 +21,7 @@ const iconMap = {
   info: Info,
 };
 
+// Paleta de colores para cada tipo de notificación
 const colorMap = {
   pago_pendiente: 'text-income bg-income-light',
   tarea_atrasada: 'text-amber-600 bg-amber-50',
@@ -19,6 +29,8 @@ const colorMap = {
   info: 'text-muted-foreground bg-muted',
 };
 
+// Componente del panel modal de notificaciones
+// Muestra un listado de notificaciones ordenadas by importancia y fecha
 export default function NotificacionesPanel({ onClose }: Props) {
   const { notificaciones, marcarNotificacionLeida } = useApp();
   const sorted = [...notificaciones].sort((a, b) => {

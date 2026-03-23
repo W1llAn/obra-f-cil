@@ -1,6 +1,14 @@
+/**
+ * NotFound.tsx
+ * Página de error 404 (No encontrado).
+ * Se muestra cuando el usuario intenta acceder a una ruta que no existe.
+ * Registra el error en la consola y proporciona un vínculo para volver al inicio.
+ */
+
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 
+// Componente que muestra el error 404
 const NotFound = () => {
   const location = useLocation();
 
