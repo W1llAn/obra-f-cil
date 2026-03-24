@@ -13,7 +13,6 @@ import type { Notificacion } from '@/types';
 
 interface Props { onClose: () => void; }
 
-// Mapeo de tipos de notificación a sus iconos correspondientes
 const iconMap = {
   pago_pendiente: DollarSign,
   tarea_atrasada: AlertTriangle,
@@ -21,7 +20,6 @@ const iconMap = {
   info: Info,
 };
 
-// Paleta de colores para cada tipo de notificación
 const colorMap = {
   pago_pendiente: 'text-income bg-income-light',
   tarea_atrasada: 'text-amber-600 bg-amber-50',
@@ -29,8 +27,6 @@ const colorMap = {
   info: 'text-muted-foreground bg-muted',
 };
 
-// Componente del panel modal de notificaciones
-// Muestra un listado de notificaciones ordenadas by importancia y fecha
 export default function NotificacionesPanel({ onClose }: Props) {
   const { notificaciones, marcarNotificacionLeida } = useApp();
   const sorted = [...notificaciones].sort((a, b) => {
