@@ -11,9 +11,6 @@ import type {
   Tarea, Material, UsoMaterial, Notificacion
 } from '../types';
 
-// ============================================================
-// OBRAS — Proyectos de construcción principales
-// ============================================================
 export const mockObras: Obra[] = [
   {
     id: 'obra-1',
@@ -48,9 +45,6 @@ export const mockObras: Obra[] = [
   },
 ];
 
-// ============================================================
-// MOVIMIENTOS FINANCIEROS — Ingresos y egresos por obra
-// ============================================================
 export const mockMovimientos: Movimiento[] = [
   {
     id: 'm-1', obraId: 'obra-1', tipo: 'ingreso', monto: 200000,
@@ -109,9 +103,6 @@ export const mockMovimientos: Movimiento[] = [
   },
 ];
 
-// ============================================================
-// TRABAJADORES — Personal asignado a las obras
-// ============================================================
 export const mockTrabajadores: Trabajador[] = [
   {
     id: 't-1', nombre: 'Roberto Álvarez', especialidad: 'Albañil oficial',
@@ -135,9 +126,6 @@ export const mockTrabajadores: Trabajador[] = [
   },
 ];
 
-// ============================================================
-// PAGOS A TRABAJADORES — Registros de remuneraciones
-// ============================================================
 export const mockPagosTrabajadores: PagoTrabajador[] = [
   {
     id: 'pt-1', trabajadorId: 't-1', obraId: 'obra-1',
@@ -156,9 +144,6 @@ export const mockPagosTrabajadores: PagoTrabajador[] = [
   },
 ];
 
-// ============================================================
-// TAREAS — Actividades y etapas de las obras
-// ============================================================
 export const mockTareas: Tarea[] = [
   {
     id: 'ta-1', obraId: 'obra-1', nombre: 'Trazo y nivelación',
@@ -205,9 +190,6 @@ export const mockTareas: Tarea[] = [
   },
 ];
 
-// ============================================================
-// MATERIALES — Inventario de insumos de construcción
-// ============================================================
 export const mockMateriales: Material[] = [
   {
     id: 'mat-1', nombre: 'Cemento CPC 30', unidad: 'saco 50kg',
@@ -243,9 +225,6 @@ export const mockMateriales: Material[] = [
   },
 ];
 
-// ============================================================
-// USOS DE MATERIALES — Consumo de inventario por obra
-// ============================================================
 export const mockUsosMateriales: UsoMaterial[] = [
   {
     id: 'um-1', materialId: 'mat-1', obraId: 'obra-1',
@@ -265,9 +244,6 @@ export const mockUsosMateriales: UsoMaterial[] = [
   },
 ];
 
-// ============================================================
-// NOTIFICACIONES — Alertas y eventos importantes
-// ============================================================
 export const mockNotificaciones: Notificacion[] = [
   {
     id: 'n-1', tipo: 'pago_pendiente',
