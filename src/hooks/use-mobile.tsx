@@ -8,11 +8,8 @@
 
 import * as React from "react";
 
-// Punto de corte para considerarse "móvil"
 const MOBILE_BREAKPOINT = 768;
 
-// Hook que detecta si el dispositivo es móvil
-// Cada cambio en el tamaño de ventana actualiza el estado
 export function useIsMobile() {
   const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined);
 
