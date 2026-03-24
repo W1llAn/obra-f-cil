@@ -1,10 +1,24 @@
+/**
+ * ReportesPage.tsx
+ * Página de reportes y análisis.
+ * Muestra estadísticas y visualizaciones:
+ * - Gráfico de ganancia (ingresos - egresos) por obra
+ * - Gráfico circular de gastos por categoría
+ * - Estadísticas de tareas (terminadas, en progreso, pendientes)
+ * - Listado de deudas de clientes (pagos pendientes)
+ * - Resumen financiero general (total ingresos, egresos, balance)
+ * Utiliza la librería Recharts para las visualizaciones.
+ */
+
 import { useApp } from '@/context/AppContext';
 import { formatMoney } from '@/lib/format';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 import { TrendingUp, TrendingDown, Building2, AlertCircle } from 'lucide-react';
 
+// Colores para el gráfico circular de gastos
 const COLORS_PIE = ['hsl(142, 72%, 40%)', 'hsl(4, 86%, 58%)', 'hsl(36, 96%, 54%)'];
 
+// Componente principal de la página de reportes
 export default function ReportesPage() {
   const { obras, movimientos, tareas, getTotalIngresos, getTotalEgresos } = useApp();
 

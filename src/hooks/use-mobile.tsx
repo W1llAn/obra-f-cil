@@ -1,3 +1,11 @@
+/**
+ * use-mobile.tsx
+ * Hook personalizado para detectar si se está visualizando en dispositivo móvil.
+ * Utiliza Media Queries para detectar cambios en el tamaño de pantalla.
+ * Punto de corte (breakpoint): 768px
+ * Retorna un boolean que indica si el viewport es menor a 768px.
+ */
+
 import * as React from "react";
 
 const MOBILE_BREAKPOINT = 768;

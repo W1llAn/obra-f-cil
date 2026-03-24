@@ -1,3 +1,10 @@
+/**
+ * App.css
+ * Estilos específicos del componente App.
+ * Contiene estilos personalizados para la disposición y presentación
+ * de elementos específicos de la aplicación que no están incluidos en Tailwind.
+ */
+
 #root {
   max-width: 1280px;
   margin: 0 auto;

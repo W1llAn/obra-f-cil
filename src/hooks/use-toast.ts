@@ -1,3 +1,11 @@
+/**
+ * use-toast.ts
+ * Hook personalizado para gestionar notificaciones toast.
+ * Implementa un sistema de cola de toasts con límite máximo.
+ * Proporciona funciones para: agregar, actualizar, descartar y remover toasts.
+ * Los toasts se eliminan automáticamente después de un tiempo determinado.
+ */
+
 import * as React from "react";
 
 import type { ToastActionElement, ToastProps } from "@/components/ui/toast";

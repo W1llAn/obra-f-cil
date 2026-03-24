@@ -1,3 +1,11 @@
+/**
+ * BottomNav.tsx
+ * Componente de navegación inferior (mobile-first).
+ * Barra de navegación fija en la parte inferior con acceso a todas las secciones principales:
+ * - Obras, Finanzas, Tareas, Materiales, Reportes
+ * Resalta la sección activa con colores del sistema de diseño.
+ */
+
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Building2, DollarSign, ClipboardList, Package, BarChart3 } from 'lucide-react';
 import { cn } from '@/lib/utils';

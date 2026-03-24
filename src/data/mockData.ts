@@ -1,3 +1,11 @@
+/**
+ * mockData.ts
+ * Datos de prueba (mock data) para la aplicación.
+ * Contiene datos iniciales de obras, movimientos financieros, trabajadores,
+ * tareas, materiales, usos de materiales y notificaciones.
+ * Se utiliza para simular una base de datos durante el desarrollo.
+ */
+
 import type {
   Obra, Movimiento, Trabajador, PagoTrabajador,
   Tarea, Material, UsoMaterial, Notificacion

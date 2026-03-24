@@ -1,3 +1,11 @@
+/**
+ * NotificacionesPanel.tsx
+ * Panel modal que muestra todas las notificaciones de la aplicación.
+ * Tipos de notificaciones: pagos pendientes, tareas atrasadas, inventario bajo, info.
+ * Permite marcar notificaciones como leídas directamente desde el panel.
+ * Las notificaciones no leídas aparecen primero, ordenadas por fecha.
+ */
+
 import { Bell, CheckCheck, AlertTriangle, DollarSign, Info, Box, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { formatDate } from '@/lib/format';

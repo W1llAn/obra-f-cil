@@ -1,3 +1,15 @@
+/**
+ * MaterialesPage.tsx
+ * Página de gestión de materiales e inventario.
+ * Muestra y gestiona el inventario de construccion:
+ * - Resumen de tipos de materiales, stock disponible y stock bajo
+ * - Filtros por categoría de materiales
+ * - Lista expandible de materiales con detalles (cantidad, costo, usos)
+ * - Alertas para materiales con stock bajo
+ * - Opción para registrar nuevos materiales
+ * - Opción para registrar usos/consumo de materiales
+ */
+
 import { useState } from 'react';
 import { Plus, Package, AlertTriangle, ChevronDown, ChevronUp } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
@@ -6,6 +18,7 @@ import type { Material } from '@/types';
 import NewMaterialModal from '@/components/modals/NewMaterialModal';
 import NewUsoModal from '@/components/modals/NewUsoModal';
 
+// Componente principal de la página de materiales
 export default function MaterialesPage() {
   const { materiales, usosMateriales, obras } = useApp();
   const [showNew, setShowNew] = useState(false);
